@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: light;
+        --brand-blue: #067ac1;
+        --brand-yellow: #f9a703;
+        --brand-deep: #072f52;
+        --brand-mist: #f4f8fc;
+        --brand-ink: #0d1b2a;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
+    body {
+        @apply bg-brand-mist font-sans text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+        background-image:
+            radial-gradient(circle at 10% 10%, rgba(6, 122, 193, 0.12), transparent 28%),
+            radial-gradient(circle at 100% 0%, rgba(249, 167, 3, 0.08), transparent 24%);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-heading tracking-tight text-brand-ink dark:text-white;
+    }
+
+    ::selection {
+        background: rgba(6, 122, 193, 0.18);
+    }
+}
+
+@layer components {
+    .shell-container {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .surface-card {
+        @apply rounded-3xl border border-white/70 bg-white/90 shadow-soft backdrop-blur dark:border-white/10 dark:bg-slate-900/75;
+    }
+
+    .section-frame {
+        @apply py-16 sm:py-20;
+    }
+
+    .section-kicker {
+        @apply mb-3 inline-flex items-center rounded-full border border-brand-blue/20 bg-brand-blue/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-brand-blue dark:border-brand-blue/30 dark:bg-brand-blue/15;
+    }
+
+    .hero-panel {
+        @apply relative overflow-hidden rounded-[2rem] border border-white/40 bg-gradient-to-br from-brand-blue via-sky-600 to-brand-deep p-8 text-white shadow-panel sm:p-12;
+    }
+
+    .hero-panel::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(135deg, rgba(255,255,255,.08) 0, rgba(255,255,255,0) 22%),
+            linear-gradient(45deg, rgba(249,167,3,.18) 0, rgba(249,167,3,0) 28%);
+        pointer-events: none;
+    }
+
+    .grid-pattern {
+        background-image:
+            linear-gradient(135deg, rgba(6,122,193,.08) 25%, transparent 25%),
+            linear-gradient(225deg, rgba(6,122,193,.08) 25%, transparent 25%);
+        background-size: 24px 24px;
+        background-position: 0 0, 12px 12px;
+    }
+
+    .prose-ppid {
+        @apply prose prose-slate max-w-none prose-headings:font-heading prose-headings:text-brand-ink prose-a:text-brand-blue prose-img:rounded-2xl prose-img:shadow-soft prose-table:overflow-hidden dark:prose-invert dark:prose-headings:text-white;
+    }
+
+    .editor-frame .ProseMirror {
+        @apply min-h-[360px] rounded-b-3xl border border-t-0 border-slate-200 bg-white px-5 py-4 text-sm text-slate-700 outline-none transition dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100;
+    }
+
+    .editor-frame .ProseMirror img {
+        @apply rounded-2xl shadow-soft;
+        max-width: 100%;
+    }
+
+    .editor-frame .ProseMirror img[data-float='left'] {
+        @apply mr-4 float-left;
+    }
+
+    .editor-frame .ProseMirror img[data-float='right'] {
+        @apply ml-4 float-right;
+    }
+
+    .editor-frame .ProseMirror pre {
+        @apply overflow-x-auto rounded-2xl bg-slate-900 px-4 py-3 text-slate-100;
+    }
+
+    .editor-frame .ProseMirror table {
+        @apply w-full overflow-hidden rounded-2xl border border-slate-200 text-sm dark:border-slate-700;
+    }
+
+    .editor-frame .ProseMirror th,
+    .editor-frame .ProseMirror td {
+        @apply border border-slate-200 px-3 py-2 dark:border-slate-700;
+    }
+}
